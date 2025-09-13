@@ -35,9 +35,9 @@
     ]
   },
   "scripts": {
-    "build": "yarn run compile",
+    "build": "node init && yarn run compile",
     "compile": "rimraf dist && concurrently -n server,client \"scripts/build.mjs -t server\" \"scripts/build.mjs -t client\"",
-    "dev": "yarn run package && yarn run install-ext",
+    "dev": "node init && yarn run package && yarn run install-ext",
     "install-ext": "code --install-extension react-forgive-0.0.0.vsix",
     "lint": "echo 'no tests'",
     "package": "rm -f react-forgive-0.0.0.vsix && vsce package --yarn",
